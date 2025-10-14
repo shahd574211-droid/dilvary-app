@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App shell helpers */
+:root {
+	--container: 960px;
+	--primary: #3b82f6;
+	--primary-dark: #2563eb;
+	--success: #10b981;
+	--warning: #f59e0b;
+	--danger: #ef4444;
+	--gray-50: #f9fafb;
+	--gray-100: #f3f4f6;
+	--gray-200: #e5e7eb;
+	--gray-300: #d1d5db;
+	--gray-400: #9ca3af;
+	--gray-500: #6b7280;
+	--gray-600: #4b5563;
+	--gray-700: #374151;
+	--gray-800: #1f2937;
+	--gray-900: #111827;
+}
+
+body {
+	@apply bg-gray-50 text-gray-900;
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.6;
+}
+
+.container {
+	max-width: var(--container);
+	margin: 0 auto;
+	padding: 16px;
+}
+
+.card {
+	@apply bg-white border border-gray-200 rounded-lg shadow-sm;
+	transition: all 0.3s ease;
+	animation: slideInUp 0.5s ease-out;
+}
+
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+	@apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-all duration-200;
+	position: relative;
+	overflow: hidden;
+}
+
+.btn-primary {
+	@apply bg-blue-600 text-white hover:bg-blue-700;
+	background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.btn-primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:active {
+	transform: translateY(0);
+}
+
+.btn-outline {
+	@apply border border-gray-300 hover:bg-gray-100;
+	background: transparent;
+}
+
+.btn-outline:hover {
+	background: var(--gray-50);
+	border-color: var(--primary);
+	color: var(--primary);
+	transform: translateY(-1px);
+}
+
+table.default {
+	@apply w-full border-collapse;
+}
+
+table.default th {
+	@apply text-left border-b border-gray-200 p-2 text-sm font-semibold text-gray-600;
+	background: var(--gray-50);
+}
+
+table.default td {
+	@apply border-b border-gray-100 p-2 text-sm;
+	transition: background-color 0.2s ease;
+}
+
+table.default tr:hover td {
+	background: var(--gray-50);
+}
+
+/* Animations */
+@keyframes slideInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+	0%, 20%, 53%, 80%, 100% {
+		animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+		transform: translate3d(0,0,0);
+	}
+	40%, 43% {
+		animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+		transform: translate3d(0, -30px, 0);
+	}
+	70% {
+		animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+		transform: translate3d(0, -15px, 0);
+	}
+	90% {
+		transform: translate3d(0,-4px,0);
+	}
+}
+
+/* Loading states */
+.loading {
+	animation: pulse 2s infinite;
+}
+
+.spinner {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--gray-300);
+	border-top: 2px solid var(--primary);
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Modal styles */
+.modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+	animation: fadeIn 0.3s ease;
+}
+
+.modal {
+	background: white;
+	border-radius: 12px;
+	padding: 24px;
+	max-width: 500px;
+	width: 90%;
+	max-height: 80vh;
+	overflow-y: auto;
+	animation: slideInUp 0.3s ease;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--gray-200);
+}
+
+.modal-close {
+	background: none;
+	border: none;
+	font-size: 24px;
+	cursor: pointer;
+	color: var(--gray-400);
+	transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+	color: var(--gray-600);
+}
+
+/* Form enhancements */
+.form-group {
+	margin-bottom: 16px;
+}
+
+.form-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--gray-700);
+	margin-bottom: 6px;
+}
+
+.form-input {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--gray-300);
+	border-radius: 6px;
+	font-size: 14px;
+	transition: all 0.2s ease;
+	background: white;
+}
+
+.form-input:focus {
+	outline: none;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input:invalid {
+	border-color: var(--danger);
+}
+
+/* Status badges */
+.status-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.status-pending {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.status-assigned {
+	background: #dbeafe;
+	color: #1e40af;
+}
+
+.status-picked_up {
+	background: #f3e8ff;
+	color: #7c3aed;
+}
+
+.status-delivered {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.status-available {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.status-on_delivery {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.status-offline {
+	background: #f3f4f6;
+	color: #6b7280;
+}
+
+/* Notification styles */
+.notification {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	background: white;
+	border: 1px solid var(--gray-200);
+	border-radius: 8px;
+	padding: 16px;
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+	z-index: 1001;
+	animation: slideInUp 0.3s ease;
+	max-width: 400px;
+}
+
+.notification-success {
+	border-left: 4px solid var(--success);
+}
+
+.notification-error {
+	border-left: 4px solid var(--danger);
+}
+
+.notification-warning {
+	border-left: 4px solid var(--warning);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+	.container {
+		padding: 12px;
+	}
+	
+	.card {
+		padding: 16px;
+	}
+	
+	.btn {
+		padding: 8px 16px;
+		font-size: 14px;
+	}
+	
+	.modal {
+		width: 95%;
+		padding: 20px;
+	}
+}
+
+

@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Driver {
+	 id       String   @id @default(cuid())
+	 name     String
+	 vehicle  String
+	 status   DriverStatus @default(AVAILABLE)
+	 orders   Order[]
+	 createdAt DateTime @default(now())
+	 updatedAt DateTime @updatedAt
+}
+
+model Order {
+	 id         String   @id @default(cuid())
+	 code       String   @unique
+	 customer   String
+	 address    String
+	 status     OrderStatus @default(PENDING)
+	 driverId   String?
+	 driver     Driver? @relation(fields: [driverId], references: [id])
+	 events     TrackingEvent[]
+	 createdAt  DateTime @default(now())
+	 updatedAt  DateTime @updatedAt
+}
+
+model TrackingEvent {
+	 id        String   @id @default(cuid())
+	 orderId   String
+	 order     Order    @relation(fields: [orderId], references: [id])
+	 message   String
+	 createdAt DateTime @default(now())
+}
+
+enum DriverStatus {
+	 AVAILABLE
+	 ON_DELIVERY
+	 OFFLINE
+}
+
+enum OrderStatus {
+	 PENDING
+	 ASSIGNED
+	 PICKED_UP
+	 DELIVERED
+}
