@@ -1,4 +1,4 @@
-// File: C:\Users\M.R\Desktop\dilvary app\app\orders\page.tsx
+// File: C:\Users\NS\Documents\planing job\programing\program 2025\my project\chalang baly\dilvary app\app\orders\page.tsx
 import * as entry from '../../../../app/orders/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
